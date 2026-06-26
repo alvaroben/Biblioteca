@@ -1,0 +1,20 @@
+# Compilados de .NET
+bin/
+obj/
+out/
+
+# Archivos de usuario de Visual Studio / Rider
+*.user
+*.suo
+.vs/
+.idea/
+
+# Variables de entorno locales
+appsettings.*.local.json
+
+# Resultados de pruebas
+[Tt]est[Rr]esult*/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
