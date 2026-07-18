@@ -12,20 +12,16 @@ public class Libro
 
     /// <summary>Título del libro.</summary>
     [Required(ErrorMessage = "El título es obligatorio.")]
-    [StringLength(200, ErrorMessage = "El título no puede superar los 200 caracteres.")]
+    [StringLength(200, MinimumLength = 1, ErrorMessage = "El título debe tener entre 1 y 200 caracteres.")]
     public string Titulo { get; set; } = string.Empty;
 
-    /// <summary>Autor del libro.</summary>
-    [Required(ErrorMessage = "El autor es obligatorio.")]
-    [StringLength(150, ErrorMessage = "El autor no puede superar los 150 caracteres.")]
-    public string Autor { get; set; } = string.Empty;
-
     /// <summary>Año de publicación.</summary>
-    [Range(1, 9999, ErrorMessage = "El año de publicación no es válido.")]
+    [Range(1450, 2100, ErrorMessage = "El año de publicación debe estar entre 1450 y 2100.")]
     public int AnioPublicacion { get; set; }
 
     /// <summary>Género literario.</summary>
-    [StringLength(100, ErrorMessage = "El género no puede superar los 100 caracteres.")]
+    [Required(ErrorMessage = "El género es obligatorio.")]
+    [StringLength(50, ErrorMessage = "El género no puede superar los 50 caracteres.")]
     public string Genero { get; set; } = string.Empty;
 
     /// <summary>Número de páginas.</summary>
@@ -33,9 +29,13 @@ public class Libro
     public int NumeroPaginas { get; set; }
 
     /// <summary>Precio del libro.</summary>
-    [Range(0, double.MaxValue, ErrorMessage = "El precio no puede ser negativo.")]
+    [Range(0, double.MaxValue, ErrorMessage = "El precio debe ser mayor o igual a cero.")]
     public decimal Precio { get; set; }
 
     /// <summary>Indica si el libro está disponible.</summary>
     public bool Disponible { get; set; }
+
+    /// <summary>Identificador del autor del libro.</summary>
+    [Range(1, int.MaxValue, ErrorMessage = "El AutorId debe ser mayor que cero.")]
+    public int AutorId { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Reflection;
 using biblioteca.Data;
+using biblioteca.Middleware;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
@@ -20,7 +21,22 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "API Biblioteca",
         Version = "v1",
-        Description = "API REST para la gestión del catálogo de libros de una biblioteca."
+        Description = "API REST para la gestión del catálogo de libros y autores de una biblioteca. " +
+                      "Todas las solicitudes requieren una clave válida en el encabezado X-API-Key."
+    });
+
+    // Esquema de seguridad por API Key para poder autorizar desde Swagger UI.
+    options.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme
+    {
+        Name = "X-API-Key",
+        Type = SecuritySchemeType.ApiKey,
+        In = ParameterLocation.Header,
+        Description = "Clave de API requerida en el encabezado X-API-Key."
+    });
+
+    options.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
+    {
+        { new OpenApiSecuritySchemeReference("ApiKey", doc), new List<string>() }
     });
 
     // Incluir comentarios XML para enriquecer la documentación.
@@ -43,6 +59,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Autenticación por API Key: valida el encabezado X-API-Key en cada solicitud.
+app.UseMiddleware<ApiKeyMiddleware>();
 
 app.UseAuthorization();
 

@@ -10,7 +10,7 @@ public class PagedResult<T>
     public int Pagina { get; set; }
 
     /// <summary>Cantidad de elementos por página.</summary>
-    public int TamanioPagina { get; set; }
+    public int TamanoPagina { get; set; }
 
     /// <summary>Total de registros disponibles.</summary>
     public int TotalRegistros { get; set; }
